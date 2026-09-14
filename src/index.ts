@@ -65,6 +65,30 @@
  * > **_`isIterable`_** — Determines whether a value implements the synchronous iterable protocol while excluding
  * > strings.
  *
+ * @categoryDescription Object Properties
+ * > [!NOTE]
+ * > Provides TypeScript type aliases for identifying and projecting writable, readonly, and non-callable object
+ * > properties.
+ * >
+ * > **_`ReadonlyDataProperties<T>`_** — Projects `T` to an object containing only its readonly non-callable properties.
+ * >
+ * > **_`ReadonlyDataPropertyKeys<T>`_** — Produces the readonly property keys of `T` whose value types contain no
+ * > callable member.
+ * >
+ * > **_`ReadonlyProperties<T>`_** — Projects `T` to an object containing only its readonly properties.
+ * >
+ * > **_`ReadonlyPropertyKeys<T>`_** — Produces the readonly property keys of `T` whose value types contain no callable
+ * > member.
+ * >
+ * > **_`WritableDataProperties<T>`_** — Projects `T` to an object containing only its writable non-callable properties.
+ * >
+ * > **_`WritableDataPropertyKeys<T>`_** — Produces the writable property keys of `T` whose value types contain no
+ * > callable member.
+ * >
+ * > **_`WritableProperties<T>`_** — Projects `T` to an object containing only its writable properties.
+ * >
+ * > **_`WritablePropertyKeys<T>`_** — Produces the property keys of `T` that support assignment.
+ *
  * @categoryDescription Object Traversal and Comparison
  * > [!NOTE]
  * > Traverses object structures as exact property-key paths and compares corresponding values between objects.
