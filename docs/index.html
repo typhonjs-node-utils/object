@@ -1,5 +1,13 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><style>body { visibility: hidden; }</style><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="IE=edge"><title>@typhonjs-utils/object</title><meta name="description" content="Documentation for @typhonjs-utils/object"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css"><script defer="" src="assets/main.js"></script><script async="" src="assets/icons.js" id="tsd-icons-script"></script><link rel="stylesheet" href="assets/dmt/dmt-components.css" layer="theme-dmt"><link rel="stylesheet" href="assets/dmt/dmt-theme.css" layer="theme-dmt"><script src="assets/dmt/dmt-components.js" type="module"></script><link rel="icon" href="favicon.ico"><noscript><style>body { visibility: visible; }</style></noscript></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";</script><div class="overlay"></div>
-<main><header class="tsd-page-toolbar"><div class="tsd-toolbar-contents container" id="dmt-toolbar"><a href="index.html" class="title">@typhonjs-utils/object</a><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main" tabindex="-1"><div class="col-content"><div class="tsd-page-title"><h1>@typhonjs-utils/object</h1></div><div class="tsd-panel tsd-typography"><p><img src="https://i.imgur.com/FD0c0ib.jpg" alt="@typhonjs-utils/object"></p>
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><style>body { visibility: hidden; }</style><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="IE=edge"><title>@typhonjs-utils/object</title><meta name="description" content="Documentation for @typhonjs-utils/object"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/highlight.css"><script defer="" src="assets/main.js"></script><script async="" src="assets/icons.js" id="tsd-icons-script"></script><script async="" src="assets/hierarchy.js" id="tsd-hierarchy-script"></script><link rel="stylesheet" href="assets/dmt/dmt-components.css" layer="theme-dmt"><link rel="stylesheet" href="assets/dmt/dmt-theme.css" layer="theme-dmt"><script src="assets/dmt/dmt-components.js" type="module"></script><link rel="icon" href="favicon.ico"><noscript><style>body { visibility: visible; }</style></noscript></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";</script>
+
+<div class="overlay"></div>
+<main><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container" id="dmt-toolbar"><a href="index.html" class="title">@typhonjs-utils/object</a>
+<a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main" tabindex="-1">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@typhonjs-utils/object</h1></div>
+<div class="tsd-panel tsd-typography"><p><img src="https://i.imgur.com/FD0c0ib.jpg" alt="@typhonjs-utils/object"></p>
 <p><a href="https://www.npmjs.com/package/@typhonjs-utils/object"><img src="https://img.shields.io/npm/v/@typhonjs-utils/object.svg?label=npm" alt="NPM"></a>
 <a href="https://en.wikipedia.org/wiki/Indent_style#Allman_style"><img src="https://img.shields.io/badge/code%20style-allman-yellowgreen.svg?style=flat" alt="Code Style"></a>
 <a href="https://github.com/typhonjs-node-utils/object/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MPLv2-yellowgreen.svg?style=flat" alt="License"></a>
@@ -8,418 +16,464 @@
 <a href="https://typhonjs-node-utils.github.io/object/"><img src="https://img.shields.io/badge/API%20Documentation-476ff0" alt="API Docs"></a>
 <a href="https://typhonjs.io/discord/"><img src="https://img.shields.io/discord/737953117999726592?label=TyphonJS%20Discord" alt="Discord"></a>
 <a href="https://www.twitch.tv/typhonrt"><img src="https://img.shields.io/twitch/status/typhonrt?style=social" alt="Twitch"></a></p>
-<p>A focused collection of JavaScript and TypeScript utilities for validating, inspecting, traversing, comparing, and modifying objects.</p>
-<p>The package combines conventional object helpers with strongly typed property-path operations. Property paths may be expressed as dotted strings for ordinary object properties or as exact <code>PropertyKey</code> arrays when symbols, numeric array indexes, or property names containing periods must be preserved.</p>
-<p>The package also re-exports the cloning API from <code>klona/full</code>.</p>
-<h2 id="highlights" class="tsd-anchor-link">Highlights<a href="#highlights" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><ul>
-<li>Runtime assertions and TypeScript type guards for objects, records, plain objects, and iterables.</li>
-<li>Typed property-path access with inferred return values.</li>
-<li>Exact string, number, and symbol path segments through <code>SafeAccessor</code>.</li>
-<li>Numeric-only array indexing with ECMAScript array-index validation.</li>
-<li>Symbol-aware property existence checks and traversal.</li>
-<li>Protected object mutation that blocks prototype-pollution paths and ECMAScript well-known symbols.</li>
-<li>Iterative deep freeze, seal, and merge operations.</li>
-<li>Source-driven shallow structural comparison across nested property paths.</li>
-<li>Utilities for getters, setters, prototypes, keys, sizes, and non-empty iterables.</li>
-</ul>
-<h2 id="importing" class="tsd-anchor-link">Importing<a href="#importing" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>When using the package directly, the utilities are available from:</p>
-<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> {</span><br><span class="hl-1">   </span><span class="hl-2">hasProperty</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-2">isPlainObject</span><span class="hl-1">,</span><br><span class="hl-1">} </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">'@typhonjs-utils/object'</span><span class="hl-1">;</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Within TRL, the utilities are available from:</p>
-<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> {</span><br><span class="hl-1">   </span><span class="hl-2">hasProperty</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-2">isPlainObject</span><span class="hl-1">,</span><br><span class="hl-1">} </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">'#runtime/util/object'</span><span class="hl-1">;</span>
-</code><button type="button">Copy</button></pre>
-
-<p>The package re-exports <code>klona/full</code>, so its cloning function is available from the same module:</p>
-<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">klona</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">'#runtime/util/object'</span><span class="hl-1">;</span>
-</code><button type="button">Copy</button></pre>
-
-<h2 id="property-paths" class="tsd-anchor-link">Property paths<a href="#property-paths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>Several functions accept a <code>SafeAccessor</code>:</p>
-<pre><code class="ts"><span class="hl-4">type</span><span class="hl-1"> </span><span class="hl-5">SafeAccessor</span><span class="hl-1"> = </span><span class="hl-5">string</span><span class="hl-1"> | </span><span class="hl-4">readonly</span><span class="hl-1"> </span><span class="hl-5">PropertyKey</span><span class="hl-1">[];</span>
-</code><button type="button">Copy</button></pre>
-
-<h3 id="dotted-string-accessors" class="tsd-anchor-link">Dotted string accessors<a href="#dotted-string-accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><p>Dotted strings are convenient for ordinary nested object properties:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">user:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">profile:</span><span class="hl-1"> {</span><br><span class="hl-1">         </span><span class="hl-2">name:</span><span class="hl-1"> </span><span class="hl-3">'Ada'</span><br><span class="hl-1">      }</span><br><span class="hl-1">   }</span><br><span class="hl-1">};</span><br><br><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'user.profile.name'</span><span class="hl-1">);</span><br><span class="hl-8">// 'Ada'</span>
-</code><button type="button">Copy</button></pre>
-
-<p>A dotted string is split at every period. It therefore cannot represent a literal property name containing <code>.</code> and cannot index arrays.</p>
-<pre><code class="ts"><span class="hl-7">safeAccess</span><span class="hl-1">({ </span><span class="hl-3">'user.name'</span><span class="hl-2">:</span><span class="hl-1"> </span><span class="hl-3">'Ada'</span><span class="hl-1"> }, </span><span class="hl-3">'user.name'</span><span class="hl-1">);</span><br><span class="hl-8">// Attempts to resolve data.user.name, not data['user.name'].</span><br><br><span class="hl-7">safeAccess</span><span class="hl-1">({ </span><span class="hl-2">items:</span><span class="hl-1"> [</span><span class="hl-3">'a'</span><span class="hl-1">] }, </span><span class="hl-3">'items.0'</span><span class="hl-1">);</span><br><span class="hl-8">// Returns the default value because array indexes require numeric keys.</span>
-</code><button type="button">Copy</button></pre>
-
-<h3 id="exact-property-key-accessors" class="tsd-anchor-link">Exact property-key accessors<a href="#exact-property-key-accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><p>Array accessors preserve every key exactly and support strings, numbers, and symbols:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">metadata</span><span class="hl-1"> = </span><span class="hl-7">Symbol</span><span class="hl-1">(</span><span class="hl-3">'metadata'</span><span class="hl-1">);</span><br><br><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-3">'user.name'</span><span class="hl-2">:</span><span class="hl-1"> </span><span class="hl-3">'Ada'</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-2">items:</span><span class="hl-1"> [</span><span class="hl-3">'a'</span><span class="hl-1">, </span><span class="hl-3">'b'</span><span class="hl-1">],</span><br><span class="hl-1">   </span><span class="hl-2">[metadata]:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">active:</span><span class="hl-1"> </span><span class="hl-4">true</span><br><span class="hl-1">   }</span><br><span class="hl-1">};</span><br><br><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, [</span><span class="hl-3">'user.name'</span><span class="hl-1">]);</span><br><span class="hl-8">// 'Ada'</span><br><br><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, [</span><span class="hl-3">'items'</span><span class="hl-1">, </span><span class="hl-9">1</span><span class="hl-1">]);</span><br><span class="hl-8">// 'b'</span><br><br><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, [</span><span class="hl-2">metadata</span><span class="hl-1">, </span><span class="hl-3">'active'</span><span class="hl-1">]);</span><br><span class="hl-8">// true</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Array indexes must be numbers in the range <code>0</code> through <code>0xFFFF_FFFE</code>. String indexes, negative numbers, fractional numbers, and values outside the ECMAScript array-index range are rejected.</p>
-<p>Inline accessor arrays retain tuple inference through a TypeScript <code>const</code> type parameter:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">result</span><span class="hl-1"> = </span><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, [</span><span class="hl-3">'items'</span><span class="hl-1">, </span><span class="hl-9">0</span><span class="hl-1">]);</span><br><span class="hl-8">// Inferred from the exact path.</span>
-</code><button type="button">Copy</button></pre>
-
-<h2 id="property-path-behavior" class="tsd-anchor-link">Property-path behavior<a href="#property-path-behavior" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>A few distinctions are intentional:</p>
+<p>A focused JavaScript and TypeScript library for working safely and precisely with object structures.</p>
+<p><code>@typhonjs-utils/object</code> combines conventional object utilities with a structural property-path system that understands the complete JavaScript <code>PropertyKey</code> space: strings, numeric array indexes, and symbols. It provides typed access and inspection, hardened mutation, bounded traversal, structural comparison, deep object operations, iterable helpers, and trie-backed property-path collections.</p>
+<p>The API is designed around predictable runtime semantics and strong TypeScript inference. Known object shapes are preserved by guards and assertions, literal property paths infer exact result types, deep merges infer the accumulated output shape, and collection overloads refine iterator results from literal options.</p>
+<h2 id="highlights" class="tsd-anchor-link">Highlights<a href="#highlights" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
-<li><code>safeAccess</code> returns its default value when the resolved value is <code>undefined</code> or <code>null</code>.</li>
-<li><code>hasProperty</code> checks whether the complete path exists, so present <code>undefined</code> and <code>null</code> values return <code>true</code>.</li>
-<li>Property lookup includes inherited properties.</li>
-<li>Functions may be traversed as intermediate values by the internal property resolver.</li>
-<li>Empty string and empty array accessors are considered invalid paths.</li>
+<li>Strongly inferred dotted and exact tuple property paths.</li>
+<li>Exact string, number, and symbol path segments without delimiter ambiguity.</li>
+<li>Object guards and assertions that preserve existing interface, class, and union types.</li>
+<li>Getter-safe property existence, descriptor, and owner inspection.</li>
+<li>Prototype-pollution-resistant assignment and deletion.</li>
+<li>Iterative, bounded object traversal with depth, result, and visit controls.</li>
+<li>Trie-backed structural path maps with subtree and candidate-object matching.</li>
+<li>Weak-root structural path associations without retaining root objects.</li>
+<li>Deep merge, freeze, seal, and cloning operations.</li>
+<li>Synchronous and asynchronous iterable validation and non-empty replay.</li>
 </ul>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">undefinedValue:</span><span class="hl-1"> </span><span class="hl-4">undefined</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-2">nullValue:</span><span class="hl-1"> </span><span class="hl-4">null</span><br><span class="hl-1">};</span><br><br><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'undefinedValue'</span><span class="hl-1">, </span><span class="hl-3">'fallback'</span><span class="hl-1">);</span><br><span class="hl-8">// 'fallback'</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'undefinedValue'</span><span class="hl-1">);</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'nullValue'</span><span class="hl-1">);</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'missing'</span><span class="hl-1">);</span><br><span class="hl-8">// false</span>
+<h2 id="installation-and-importing" class="tsd-anchor-link">Installation and importing<a href="#installation-and-importing" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="shell"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">@typhonjs-utils/object</span>
 </code><button type="button">Copy</button></pre>
 
-<h2 id="api-overview" class="tsd-anchor-link">API overview<a href="#api-overview" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><h3 id="assertions" class="tsd-anchor-link">Assertions<a href="#assertions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
+<p>Direct package import:</p>
+<pre><code class="ts"><span class="hl-3">import</span><span class="hl-1"> {</span><br><span class="hl-1">   </span><span class="hl-4">PropertyPathMap</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-4">safeAccess</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-4">safeSet</span><br><span class="hl-1">} </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">'@typhonjs-utils/object'</span><span class="hl-1">;</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="typescript-inference" class="tsd-anchor-link">TypeScript inference<a href="#typescript-inference" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Type inference is a primary design constraint rather than an afterthought.</p>
+<h3 id="exact-property-path-results" class="tsd-anchor-link">Exact property-path results<a href="#exact-property-path-results" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Dotted paths infer nested object properties:</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">state</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-4">settings:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-4">enabled:</span><span class="hl-1"> </span><span class="hl-5">true</span><span class="hl-1">,</span><br><span class="hl-1">      </span><span class="hl-4">label:</span><span class="hl-1"> </span><span class="hl-2">'Primary'</span><br><span class="hl-1">   }</span><br><span class="hl-1">};</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">enabled</span><span class="hl-1"> = </span><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">state</span><span class="hl-1">, </span><span class="hl-2">'settings.enabled'</span><span class="hl-1">);</span><br><span class="hl-7">// boolean</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Readonly tuple paths preserve exact numeric and symbol segments through a <code>const</code> type parameter:</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">metadata</span><span class="hl-1"> = </span><span class="hl-0">Symbol</span><span class="hl-1">(</span><span class="hl-2">'metadata'</span><span class="hl-1">);</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">state</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-4">entries:</span><span class="hl-1"> [</span><br><span class="hl-1">      { </span><span class="hl-4">id:</span><span class="hl-1"> </span><span class="hl-8">1</span><span class="hl-1"> },</span><br><span class="hl-1">      { </span><span class="hl-4">id:</span><span class="hl-1"> </span><span class="hl-8">2</span><span class="hl-1"> }</span><br><span class="hl-1">   ],</span><br><span class="hl-1">   </span><span class="hl-4">[metadata]:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-4">active:</span><span class="hl-1"> </span><span class="hl-5">true</span><br><span class="hl-1">   }</span><br><span class="hl-1">};</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">id</span><span class="hl-1"> = </span><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">state</span><span class="hl-1">, [</span><span class="hl-2">'entries'</span><span class="hl-1">, </span><span class="hl-8">1</span><span class="hl-1">, </span><span class="hl-2">'id'</span><span class="hl-1">]);</span><br><span class="hl-7">// number</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">active</span><span class="hl-1"> = </span><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">state</span><span class="hl-1">, [</span><span class="hl-4">metadata</span><span class="hl-1">, </span><span class="hl-2">'active'</span><span class="hl-1">]);</span><br><span class="hl-7">// boolean</span>
+</code><button type="button">Copy</button></pre>
+
+<p>A supplied default participates in the result type only when the property path may resolve to <code>undefined</code>:</p>
+<pre><code class="ts"><span class="hl-5">declare</span><span class="hl-1"> </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">options</span><span class="hl-1">: {</span><br><span class="hl-1">   </span><span class="hl-4">label</span><span class="hl-1">?: </span><span class="hl-9">string</span><span class="hl-1">;</span><br><span class="hl-1">};</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">label</span><span class="hl-1"> = </span><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">options</span><span class="hl-1">, </span><span class="hl-2">'label'</span><span class="hl-1">, </span><span class="hl-2">'Untitled'</span><span class="hl-1">);</span><br><span class="hl-7">// string</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="shape-preserving-guards-and-assertions" class="tsd-anchor-link">Shape-preserving guards and assertions<a href="#shape-preserving-guards-and-assertions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Known object types remain known:</p>
+<pre><code class="ts"><span class="hl-5">interface</span><span class="hl-1"> </span><span class="hl-9">Options</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-4">enabled</span><span class="hl-1">?: </span><span class="hl-9">boolean</span><span class="hl-1">;</span><br><span class="hl-1">   </span><span class="hl-4">timeout</span><span class="hl-1">?: </span><span class="hl-9">number</span><span class="hl-1">;</span><br><span class="hl-1">}</span><br><br><span class="hl-5">declare</span><span class="hl-1"> </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">value</span><span class="hl-1">: </span><span class="hl-9">Options</span><span class="hl-1"> | </span><span class="hl-9">undefined</span><span class="hl-1">;</span><br><br><span class="hl-3">if</span><span class="hl-1"> (</span><span class="hl-0">isObject</span><span class="hl-1">(</span><span class="hl-4">value</span><span class="hl-1">))</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-4">value</span><span class="hl-1">.</span><span class="hl-4">timeout</span><span class="hl-1">;</span><br><span class="hl-1">   </span><span class="hl-7">// value: Options</span><br><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Assertions remove invalid union members without widening the surviving type:</p>
+<pre><code class="ts"><span class="hl-0">assertPlainObject</span><span class="hl-1">(</span><span class="hl-4">value</span><span class="hl-1">);</span><br><span class="hl-7">// value: Options</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Use <code>isRecord</code> when generic string-key indexing is desired, or <code>assertRecord</code> when the existing shape should be preserved while adding <code>PropertyKey</code> indexing.</p>
+<h3 id="inferred-deep-merge-results" class="tsd-anchor-link">Inferred deep merge results<a href="#inferred-deep-merge-results" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>deepMerge</code> accumulates source shapes in order and reflects later-key precedence:</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">result</span><span class="hl-1"> = </span><span class="hl-0">deepMerge</span><span class="hl-1">(</span><br><span class="hl-1">   { </span><span class="hl-4">enabled:</span><span class="hl-1"> </span><span class="hl-5">false</span><span class="hl-1"> },</span><br><span class="hl-1">   { </span><span class="hl-4">theme:</span><span class="hl-1"> </span><span class="hl-2">'dark'</span><span class="hl-1"> </span><span class="hl-3">as</span><span class="hl-1"> </span><span class="hl-5">const</span><span class="hl-1"> },</span><br><span class="hl-1">   { </span><span class="hl-4">enabled:</span><span class="hl-1"> </span><span class="hl-5">true</span><span class="hl-1">, </span><span class="hl-4">retries:</span><span class="hl-1"> </span><span class="hl-8">3</span><span class="hl-1"> }</span><br><span class="hl-1">);</span><br><br><span class="hl-7">// {</span><br><span class="hl-7">//    theme: 'dark';</span><br><span class="hl-7">//    enabled: boolean;</span><br><span class="hl-7">//    retries: number;</span><br><span class="hl-7">// }</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="structural-property-paths" class="tsd-anchor-link">Structural property paths<a href="#structural-property-paths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Path-aware APIs accept:</p>
+<pre><code class="ts"><span class="hl-5">type</span><span class="hl-1"> </span><span class="hl-9">PropertyPath</span><span class="hl-1"> = </span><span class="hl-9">string</span><span class="hl-1"> | </span><span class="hl-5">readonly</span><span class="hl-1"> </span><span class="hl-9">PropertyKey</span><span class="hl-1">[];</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Dotted strings are concise for ordinary nested string keys:</p>
+<pre><code class="ts"><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, </span><span class="hl-2">'user.profile.name'</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Exact arrays preserve keys that dotted syntax cannot represent:</p>
+<pre><code class="ts"><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, [</span><span class="hl-2">'user.name'</span><span class="hl-1">]);        </span><span class="hl-7">// Literal period.</span><br><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, [</span><span class="hl-2">'entries'</span><span class="hl-1">, </span><span class="hl-8">0</span><span class="hl-1">]);       </span><span class="hl-7">// Numeric array index.</span><br><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, [</span><span class="hl-4">metadata</span><span class="hl-1">, </span><span class="hl-2">'active'</span><span class="hl-1">]); </span><span class="hl-7">// Symbol key.</span><br><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, [</span><span class="hl-2">''</span><span class="hl-1">, </span><span class="hl-2">'value'</span><span class="hl-1">]);        </span><span class="hl-7">// Empty-string key.</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Numeric array indexes must be numbers in the ECMAScript array-index range. String indexes such as <code>'0'</code> are intentionally rejected when traversing arrays.</p>
+<p>Property paths can also be validated, normalized, concatenated, compared by structural prefix, and converted back to dotted form when the conversion is lossless.</p>
+<h2 id="property-access-inspection-and-mutation" class="tsd-anchor-link">Property access, inspection, and mutation<a href="#property-access-inspection-and-mutation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The access API separates value lookup from structural inspection:</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">value</span><span class="hl-1"> = </span><span class="hl-0">getProperty</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, </span><span class="hl-4">path</span><span class="hl-1">);</span><br><span class="hl-7">// Preserves present undefined and null.</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">valueOrDefault</span><span class="hl-1"> = </span><span class="hl-0">safeAccess</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, </span><span class="hl-4">path</span><span class="hl-1">, </span><span class="hl-4">fallback</span><span class="hl-1">);</span><br><span class="hl-7">// Uses fallback for missing or nullish values.</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">exists</span><span class="hl-1"> = </span><span class="hl-0">hasProperty</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, </span><span class="hl-4">path</span><span class="hl-1">);</span><br><span class="hl-7">// Does not read the terminal property value.</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">descriptor</span><span class="hl-1"> = </span><span class="hl-0">getPropertyDescriptor</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, </span><span class="hl-4">path</span><span class="hl-1">);</span><br><span class="hl-7">// Does not invoke a terminal getter.</span><br><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">owner</span><span class="hl-1"> = </span><span class="hl-0">getPropertyOwner</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, </span><span class="hl-4">path</span><span class="hl-1">);</span><br><span class="hl-7">// Returns the object or prototype defining the terminal property.</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>safeSet</code> and <code>deleteProperty</code> reject prototype-pollution segments and ECMAScript well-known symbols. <code>safeSet</code> supports direct assignment, conditional assignment, arithmetic updates, and optional creation of missing object segments. <code>deleteProperty</code> supports explicit inherited-property handling and only removes configurable properties.</p>
+<p>Property access may invoke getters or proxy traps when intermediate values must be read. Exceptions from user-defined accessors and proxies are intentionally propagated.</p>
+<h2 id="traversal-and-comparison" class="tsd-anchor-link">Traversal and comparison<a href="#traversal-and-comparison" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>pathKeyIterator</code> performs iterative, symbol-aware traversal and yields exact readonly property-key arrays:</p>
+<pre><code class="ts"><span class="hl-3">for</span><span class="hl-1"> (</span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">path</span><span class="hl-1"> </span><span class="hl-5">of</span><span class="hl-1"> </span><span class="hl-0">pathKeyIterator</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">, {</span><br><span class="hl-1">   </span><span class="hl-4">arrayIndex:</span><span class="hl-1"> </span><span class="hl-5">true</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-4">maxDepth:</span><span class="hl-1"> </span><span class="hl-8">8</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-4">maxResults:</span><span class="hl-1"> </span><span class="hl-8">1_000</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-4">maxVisits:</span><span class="hl-1"> </span><span class="hl-8">10_000</span><br><span class="hl-1">}))</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-7">// path: readonly PropertyKey[]</span><br><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Traversal can be constrained to a <code>prefixPath</code>, pruned at a <code>stopPath</code>, restricted to own properties, and bounded by depth, result, and visit budgets.</p>
+<p><code>safeEqual</code> is a source-driven structural comparison. Every enumerable source path must exist in the target and resolve to the same value; additional target properties are ignored. It is intentionally not a symmetric general-purpose deep-equality algorithm.</p>
+<h2 id="property-path-collections" class="tsd-anchor-link">Property-path collections<a href="#property-path-collections" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="_" class="tsd-anchor-link"><code>PropertyPathMap&lt;V&gt;</code><a href="#_" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>PropertyPathMap</code> is a map keyed by structural property paths rather than accessor-array identity:</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">fields</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">PropertyPathMap</span><span class="hl-1">&lt;</span><span class="hl-9">string</span><span class="hl-1">&gt;();</span><br><br><span class="hl-4">fields</span><span class="hl-1">.</span><span class="hl-0">set</span><span class="hl-1">(</span><span class="hl-2">'actor.system.hp'</span><span class="hl-1">, </span><span class="hl-2">'hp'</span><span class="hl-1">);</span><br><span class="hl-4">fields</span><span class="hl-1">.</span><span class="hl-0">set</span><span class="hl-1">([</span><span class="hl-2">'actor'</span><span class="hl-1">, </span><span class="hl-2">'items'</span><span class="hl-1">, </span><span class="hl-8">0</span><span class="hl-1">, </span><span class="hl-2">'name'</span><span class="hl-1">], </span><span class="hl-2">'first-item'</span><span class="hl-1">);</span><br><span class="hl-4">fields</span><span class="hl-1">.</span><span class="hl-0">set</span><span class="hl-1">([</span><span class="hl-4">metadata</span><span class="hl-1">, </span><span class="hl-2">'enabled'</span><span class="hl-1">], </span><span class="hl-2">'metadata-enabled'</span><span class="hl-1">);</span><br><br><span class="hl-4">fields</span><span class="hl-1">.</span><span class="hl-0">get</span><span class="hl-1">([</span><span class="hl-2">'actor'</span><span class="hl-1">, </span><span class="hl-2">'system'</span><span class="hl-1">, </span><span class="hl-2">'hp'</span><span class="hl-1">]);</span><br><span class="hl-7">// 'hp'</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Equivalent dotted and string-array paths resolve to the same entry. Numeric and string segments remain distinct, and symbols compare by identity.</p>
+<p>The collection provides:</p>
+<ul>
+<li><code>Map</code>-style <code>set</code>, <code>get</code>, <code>has</code>, <code>delete</code>, <code>clear</code>, iteration, and <code>forEach</code>.</li>
+<li>Canonical frozen path arrays and insertion-order base iteration.</li>
+<li><code>matchingEntries</code>, <code>matchingKeys</code>, and <code>matchingValues</code> for testing stored paths against a candidate object with shared-prefix pruning.</li>
+<li><code>subtreeEntries</code>, <code>subtreeKeys</code>, and <code>subtreeValues</code> for candidate-independent trie traversal.</li>
+<li>Absolute <code>pathPrefix</code> and <code>stopAt</code> bounds.</li>
+<li>Optional inclusion of the candidate property value in matching results.</li>
+<li>Configurable path-depth, entry, trie-node, result, and visit limits.</li>
+<li>Atomic insertion preflight so failed limit checks do not leave partial trie state.</li>
+<li>Incremental <code>nodeCount</code> inspection.</li>
+</ul>
+<p>Exact lookup is proportional to path length. Trie-aware matching avoids independently resolving every stored path and rejects unavailable branches at their shared prefix.</p>
+<h3 id="_-1" class="tsd-anchor-link"><code>WeakPropertyPathMap&lt;R, V&gt;</code><a href="#_-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>WeakPropertyPathMap</code> associates a <code>PropertyPathMap</code> with each weakly held root object or function:</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">bindings</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">WeakPropertyPathMap</span><span class="hl-1">&lt;</span><span class="hl-9">object</span><span class="hl-1">, </span><span class="hl-9">string</span><span class="hl-1">&gt;();</span><br><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">document</span><span class="hl-1"> = {};</span><br><br><span class="hl-4">bindings</span><span class="hl-1">.</span><span class="hl-0">set</span><span class="hl-1">(</span><span class="hl-4">document</span><span class="hl-1">, </span><span class="hl-2">'system.hp.value'</span><span class="hl-1">, </span><span class="hl-2">'hp-binding'</span><span class="hl-1">);</span><br><span class="hl-4">bindings</span><span class="hl-1">.</span><span class="hl-0">get</span><span class="hl-1">(</span><span class="hl-4">document</span><span class="hl-1">, [</span><span class="hl-2">'system'</span><span class="hl-1">, </span><span class="hl-2">'hp'</span><span class="hl-1">, </span><span class="hl-2">'value'</span><span class="hl-1">]);</span><br><span class="hl-7">// 'hp-binding'</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Each root receives an independent trie and independent resource limits. Roots are not globally enumerable, matching normal <code>WeakMap</code> semantics. Deleting the final path beneath a root removes its per-root trie immediately, while an otherwise unreachable root and all associated paths remain eligible for garbage collection.</p>
+<p>The weak collection exposes exact path operations, root membership and deletion, candidate matching, subtree iteration, and constant-time <code>clear</code>.</p>
+<h2 id="api-by-functional-group" class="tsd-anchor-link">API by functional group<a href="#api-by-functional-group" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="object-validation" class="tsd-anchor-link">Object Validation<a href="#object-validation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
 <thead>
 <tr>
 <th>Function</th>
-<th>Description</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>assertNonNullObject</code></td>
+<td>Asserts a non-null object, including arrays, while preserving the value's existing static type.</td>
+</tr>
+<tr>
 <td><code>assertObject</code></td>
-<td>Asserts that a value is a non-null, non-array object while preserving its existing static type.</td>
+<td>Asserts a non-null object, <em>excluding</em> arrays, while preserving the value's existing static type.</td>
+</tr>
+<tr>
+<td><code>assertObjectOrFunction</code></td>
+<td>Asserts an object-or-function reference while filtering primitive union members.</td>
+</tr>
+<tr>
+<td><code>assertOrdinaryObject</code></td>
+<td>Asserts an ordinary object while preserving the existing static type.</td>
 </tr>
 <tr>
 <td><code>assertPlainObject</code></td>
-<td>Asserts that a value has either <code>Object.prototype</code> or <code>null</code> as its prototype while preserving its existing static type.</td>
+<td>Asserts a plain object while preserving the existing static type.</td>
 </tr>
 <tr>
 <td><code>assertRecord</code></td>
-<td>Asserts that a value is a non-null, non-array object and narrows it to a string-keyed record without discarding its known shape.</td>
+<td>Preserves the existing type and adds <code>Record&lt;PropertyKey, unknown&gt;</code> indexing.</td>
+</tr>
+<tr>
+<td><code>isNonNullObject</code></td>
+<td>Tests for a non-null object, including arrays, while preserving known object types where possible.</td>
+</tr>
+<tr>
+<td><code>isObject</code></td>
+<td>Tests for a non-null, non-array object while preserving known object types.</td>
+</tr>
+<tr>
+<td><code>isObjectOrFunction</code></td>
+<td>Tests for any non-null object or function, including arrays and constructors.</td>
+</tr>
+<tr>
+<td><code>isOrdinaryObject</code></td>
+<td>Tests for the library's tag-based ordinary-object category, including class instances but excluding specialized built-ins.</td>
+</tr>
+<tr>
+<td><code>isPlainObject</code></td>
+<td>Tests for an object whose prototype is <code>Object.prototype</code> or <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>isRecord</code></td>
+<td>Narrows a non-null, non-array object to <code>Record&lt;string, unknown&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>NonNullObject&lt;T&gt;</code></td>
+<td>Extracts the non-null, non-callable object members of a type, including arrays and specialized built-in objects.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="type-guards" class="tsd-anchor-link">Type guards<a href="#type-guards" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
+<h3 id="property-path-collections-1" class="tsd-anchor-link">Property Path Collections<a href="#property-path-collections-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
 <thead>
 <tr>
-<th>Function</th>
-<th>Description</th>
+<th>Export</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>isObject</code></td>
-<td>Returns whether a value is a non-null, non-array object, preserving a known object type when possible.</td>
+<td><code>PropertyPathMap&lt;V&gt;</code></td>
+<td>Trie-backed structural property-path map with matching, subtree traversal, and defensive limits.</td>
 </tr>
 <tr>
-<td><code>isPlainObject</code></td>
-<td>Returns whether a value is a plain object created with <code>Object.prototype</code> or a <code>null</code> prototype.</td>
-</tr>
-<tr>
-<td><code>isRecord</code></td>
-<td>Returns whether a value is a non-null, non-array object and narrows it to <code>Record&lt;string, unknown&gt;</code>.</td>
-</tr>
-<tr>
-<td><code>isIterable</code></td>
-<td>Returns whether a non-null object provides <code>Symbol.iterator</code>; primitive strings are intentionally excluded.</td>
-</tr>
-<tr>
-<td><code>isAsyncIterable</code></td>
-<td>Returns whether a non-null object provides <code>Symbol.asyncIterator</code>.</td>
+<td><code>WeakPropertyPathMap&lt;R, V&gt;</code></td>
+<td>Weak-root association of independently limited structural property-path maps.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="property-descriptors-and-prototypes" class="tsd-anchor-link">Property descriptors and prototypes<a href="#property-descriptors-and-prototypes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
+<h3 id="property-keys-and-paths" class="tsd-anchor-link">Property Keys and Paths<a href="#property-keys-and-paths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
 <thead>
 <tr>
 <th>Function</th>
-<th>Description</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>concatPropertyPath</code></td>
+<td>Normalizes and concatenates one or more paths.</td>
+</tr>
+<tr>
+<td><code>isArrayIndex</code></td>
+<td>Tests for a numeric ECMAScript array index.</td>
+</tr>
+<tr>
+<td><code>isPropertyKey</code></td>
+<td>Tests for a string, number, or symbol property key.</td>
+</tr>
+<tr>
+<td><code>isPropertyPath</code></td>
+<td>Validates a non-empty dotted string or exact property-key array.</td>
+</tr>
+<tr>
+<td><code>isPropertyPathPrefix</code></td>
+<td>Tests whether one normalized path equals or structurally prefixes another.</td>
+</tr>
+<tr>
+<td><code>joinPropertyPath</code></td>
+<td>Converts an exact path to dotted form when lossless.</td>
+</tr>
+<tr>
+<td><code>normalizePropertyPath</code></td>
+<td>Converts a path to its canonical readonly property-key array form.</td>
+</tr>
+<tr>
+<td><code>PropertyPath</code></td>
+<td>Dotted string or exact readonly <code>PropertyKey</code> array.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="property-access-and-inspection" class="tsd-anchor-link">Property Access and Inspection<a href="#property-access-and-inspection" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getProperty</code></td>
+<td>Resolves a strongly inferred path while preserving present <code>undefined</code> and <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>getPropertyDescriptor</code></td>
+<td>Returns the terminal property descriptor without invoking a terminal getter.</td>
+</tr>
+<tr>
+<td><code>getPropertyOwner</code></td>
+<td>Returns the object or prototype that owns the terminal property.</td>
+</tr>
+<tr>
+<td><code>hasProperty</code></td>
+<td>Tests complete path existence without reading the terminal value.</td>
+</tr>
+<tr>
+<td><code>safeAccess</code></td>
+<td>Resolves a strongly inferred path and applies an optional nullish fallback.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="property-mutation" class="tsd-anchor-link">Property Mutation<a href="#property-mutation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deleteProperty</code></td>
+<td>Deletes a configurable path with hardened keys and explicit prototype handling.</td>
+</tr>
+<tr>
+<td><code>safeSet</code></td>
+<td>Performs hardened path assignment, conditional assignment, or arithmetic update.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="object-traversal-and-comparison" class="tsd-anchor-link">Object Traversal and Comparison<a href="#object-traversal-and-comparison" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pathKeyIterator</code></td>
+<td>Yields bounded, exact enumerable property paths with symbol and optional array-index support.</td>
+</tr>
+<tr>
+<td><code>PathKeyIteratorOptions</code></td>
+<td>Object traversal options including ownership and absolute path bounds.</td>
+</tr>
+<tr>
+<td><code>PropertyPathTraversalLimits</code></td>
+<td>Shared <code>maxDepth</code>, <code>maxResults</code>, and <code>maxVisits</code> controls.</td>
+</tr>
+<tr>
+<td><code>safeEqual</code></td>
+<td>Performs source-driven structural path and value comparison.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deep-object-operations" class="tsd-anchor-link">Deep object operations<a href="#deep-object-operations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deepFreeze</code></td>
+<td>Iteratively freezes a traversed object graph.</td>
+</tr>
+<tr>
+<td><code>deepMerge</code></td>
+<td>Merges source objects into a target with inferred accumulated output typing.</td>
+</tr>
+<tr>
+<td><code>deepSeal</code></td>
+<td>Iteratively seals a traversed object graph.</td>
+</tr>
+<tr>
+<td><code>klona</code></td>
+<td>Deep-clones a value through the re-exported <code>klona/full</code> implementation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="accessors-and-prototypes" class="tsd-anchor-link">Accessors and prototypes<a href="#accessors-and-prototypes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>hasAccessor</code></td>
-<td>Checks the object and its prototype chain for a property descriptor containing both a getter and setter.</td>
+<td>Tests for both getter and setter descriptors through the prototype chain.</td>
 </tr>
 <tr>
 <td><code>hasGetter</code></td>
-<td>Checks the object and its prototype chain for a getter descriptor.</td>
-</tr>
-<tr>
-<td><code>hasSetter</code></td>
-<td>Checks the object and its prototype chain for a setter descriptor.</td>
+<td>Tests for a getter descriptor through the prototype chain.</td>
 </tr>
 <tr>
 <td><code>hasPrototype</code></td>
-<td>Determines whether a constructor is, or inherits from, another constructor.</td>
+<td>Tests whether a constructor matches or inherits from another constructor.</td>
 </tr>
 <tr>
-<td><code>hasProperty</code></td>
-<td>Returns whether a complete <code>SafeAccessor</code> path exists, aborting as soon as resolution fails.</td>
+<td><code>hasSetter</code></td>
+<td>Tests for a setter descriptor through the prototype chain.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="property-path-utilities" class="tsd-anchor-link">Property-path utilities<a href="#property-path-utilities" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
+<h3 id="iterable-utilities" class="tsd-anchor-link">Iterable utilities<a href="#iterable-utilities" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
 <thead>
 <tr>
 <th>Function</th>
-<th>Description</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>safeAccess</code></td>
-<td>Resolves a dotted string or exact property-key path and returns a typed value or supplied default.</td>
-</tr>
-<tr>
-<td><code>safeSet</code></td>
-<td>Sets or updates a value at a property path with optional missing-object creation and mutation hardening.</td>
-</tr>
-<tr>
-<td><code>safeKeyIterator</code></td>
-<td>Iteratively yields enumerable leaf paths as readonly <code>PropertyKey</code> arrays.</td>
-</tr>
-<tr>
-<td><code>safeEqual</code></td>
-<td>Verifies that every traversed leaf in a source object resolves to the same value in a target object.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="object-graph-utilities" class="tsd-anchor-link">Object graph utilities<a href="#object-graph-utilities" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
-<thead>
-<tr>
-<th>Function</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>deepMerge</code></td>
-<td>Recursively merges one or more plain source objects into a plain target object in place.</td>
-</tr>
-<tr>
-<td><code>deepFreeze</code></td>
-<td>Iteratively freezes an object graph, including values stored in arrays.</td>
-</tr>
-<tr>
-<td><code>deepSeal</code></td>
-<td>Iteratively seals an object graph, including values stored in arrays.</td>
-</tr>
-<tr>
-<td><code>klona</code></td>
-<td>Deep-clones values through the API re-exported from <code>klona/full</code>.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="iterable-utilities" class="tsd-anchor-link">Iterable utilities<a href="#iterable-utilities" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
-<thead>
-<tr>
-<th>Function</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ensureNonEmptyIterable</code></td>
-<td>Returns <code>undefined</code> for a missing, invalid, or empty iterable; otherwise returns an iterable containing the peeked first value and remaining values.</td>
-</tr>
 <tr>
 <td><code>ensureNonEmptyAsyncIterable</code></td>
-<td>Performs the equivalent operation for async iterables and may lift a synchronous iterable into an async iterable.</td>
+<td>Provides the equivalent behavior for async or synchronous iterable input.</td>
+</tr>
+<tr>
+<td><code>ensureNonEmptyIterable</code></td>
+<td>Peeks and returns a replaying iterable only when at least one value exists.</td>
+</tr>
+<tr>
+<td><code>isAsyncIterable</code></td>
+<td>Tests for asynchronous iteration.</td>
+</tr>
+<tr>
+<td><code>isIterable</code></td>
+<td>Tests for synchronous iteration while intentionally excluding primitive strings.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="general-helpers" class="tsd-anchor-link">General helpers<a href="#general-helpers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
+<h3 id="general-object-utilities" class="tsd-anchor-link">General object utilities<a href="#general-object-utilities" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
 <thead>
 <tr>
 <th>Function</th>
-<th>Description</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>objectKeys</code></td>
-<td>Returns typed enumerable own string keys for an object, or an empty array for an invalid runtime input.</td>
+<td>Returns typed enumerable own string keys with safe fallback behavior.</td>
 </tr>
 <tr>
 <td><code>objectSize</code></td>
-<td>Returns the size of maps, sets, boxed strings, arrays, and enumerable string-keyed objects according to their supported representation.</td>
+<td>Determines the supported size of objects, arrays, maps, sets, and strings.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="safe-access" class="tsd-anchor-link">Safe access<a href="#safe-access" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>safeAccess</code> provides compile-time inference for known string paths and readonly tuple paths:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">state</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">settings:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">true</span><br><span class="hl-1">   },</span><br><span class="hl-1">   </span><span class="hl-2">entries:</span><span class="hl-1"> [</span><br><span class="hl-1">      { </span><span class="hl-2">id:</span><span class="hl-1"> </span><span class="hl-9">1</span><span class="hl-1"> },</span><br><span class="hl-1">      { </span><span class="hl-2">id:</span><span class="hl-1"> </span><span class="hl-9">2</span><span class="hl-1"> }</span><br><span class="hl-1">   ]</span><br><span class="hl-1">};</span><br><br><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">enabled</span><span class="hl-1"> = </span><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">state</span><span class="hl-1">, </span><span class="hl-3">'settings.enabled'</span><span class="hl-1">);</span><br><span class="hl-8">// boolean</span><br><br><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">id</span><span class="hl-1"> = </span><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">state</span><span class="hl-1">, [</span><span class="hl-3">'entries'</span><span class="hl-1">, </span><span class="hl-9">1</span><span class="hl-1">, </span><span class="hl-3">'id'</span><span class="hl-1">]);</span><br><span class="hl-8">// number</span><br><br><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">missing</span><span class="hl-1"> = </span><span class="hl-7">safeAccess</span><span class="hl-1">(</span><span class="hl-2">state</span><span class="hl-1">, </span><span class="hl-3">'settings.label'</span><span class="hl-1">, </span><span class="hl-3">'Unnamed'</span><span class="hl-1">);</span><br><span class="hl-8">// string</span>
-</code><button type="button">Copy</button></pre>
-
-<p>The supplied default is returned when:</p>
+<h2 id="scope-and-semantics" class="tsd-anchor-link">Scope and semantics<a href="#scope-and-semantics" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
-<li><code>data</code> is not a valid object.</li>
-<li>The accessor is invalid or empty.</li>
-<li>An intermediate property is missing.</li>
-<li>An intermediate value cannot be traversed.</li>
-<li>An array segment is not a valid numeric array index.</li>
-<li>The final value is <code>undefined</code> or <code>null</code>.</li>
-</ul>
-<p>Use <code>hasProperty</code> when the distinction between a missing property and a present <code>undefined</code> or <code>null</code> property matters.</p>
-<h2 id="property-existence" class="tsd-anchor-link">Property existence<a href="#property-existence" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>hasProperty</code> resolves a path with early termination:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">user:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">name:</span><span class="hl-1"> </span><span class="hl-4">undefined</span><br><span class="hl-1">   },</span><br><span class="hl-1">   </span><span class="hl-2">entries:</span><span class="hl-1"> [</span><span class="hl-3">'first'</span><span class="hl-1">]</span><br><span class="hl-1">};</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'user.name'</span><span class="hl-1">);</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'user.email'</span><span class="hl-1">);</span><br><span class="hl-8">// false</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, [</span><span class="hl-3">'entries'</span><span class="hl-1">, </span><span class="hl-9">0</span><span class="hl-1">]);</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">hasProperty</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, [</span><span class="hl-3">'entries'</span><span class="hl-1">, </span><span class="hl-3">'0'</span><span class="hl-1">]);</span><br><span class="hl-8">// false</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Inherited properties are considered available because path resolution uses JavaScript property lookup semantics.</p>
-<h2 id="safe-mutation" class="tsd-anchor-link">Safe mutation<a href="#safe-mutation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>safeSet</code> supports direct assignment and basic arithmetic operations:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">count:</span><span class="hl-1"> </span><span class="hl-9">2</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-2">settings:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">false</span><br><span class="hl-1">   }</span><br><span class="hl-1">};</span><br><br><span class="hl-7">safeSet</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'settings.enabled'</span><span class="hl-1">, </span><span class="hl-4">true</span><span class="hl-1">);</span><br><span class="hl-7">safeSet</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'count'</span><span class="hl-1">, </span><span class="hl-9">3</span><span class="hl-1">, { </span><span class="hl-2">operation:</span><span class="hl-1"> </span><span class="hl-3">'add'</span><span class="hl-1"> });</span><br><br><span class="hl-2">data</span><span class="hl-1">.</span><span class="hl-2">count</span><span class="hl-1">;</span><br><span class="hl-8">// 5</span>
-</code><button type="button">Copy</button></pre>
-
-<h3 id="operations" class="tsd-anchor-link">Operations<a href="#operations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><table>
-<thead>
-<tr>
-<th>Operation</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>set</code></td>
-<td>Assigns the supplied value.</td>
-</tr>
-<tr>
-<td><code>set-undefined</code></td>
-<td>Assigns only when the current value is <code>undefined</code>.</td>
-</tr>
-<tr>
-<td><code>add</code></td>
-<td>Applies <code>+=</code>.</td>
-</tr>
-<tr>
-<td><code>sub</code></td>
-<td>Applies <code>-=</code>.</td>
-</tr>
-<tr>
-<td><code>mult</code></td>
-<td>Applies <code>*=</code>.</td>
-</tr>
-<tr>
-<td><code>div</code></td>
-<td>Applies <code>/=</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>The default operation is <code>set</code>.</p>
-<h3 id="creating-missing-objects" class="tsd-anchor-link">Creating missing objects<a href="#creating-missing-objects" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><p>By default, every intermediate path segment must already resolve to an object:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {};</span><br><br><span class="hl-7">safeSet</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'settings.enabled'</span><span class="hl-1">, </span><span class="hl-4">true</span><span class="hl-1">);</span><br><span class="hl-8">// false</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Set <code>createMissing</code> to create missing intermediate object entries:</p>
-<pre><code class="ts"><span class="hl-7">safeSet</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-3">'settings.enabled'</span><span class="hl-1">, </span><span class="hl-4">true</span><span class="hl-1">, {</span><br><span class="hl-1">   </span><span class="hl-2">createMissing:</span><span class="hl-1"> </span><span class="hl-4">true</span><br><span class="hl-1">});</span><br><span class="hl-8">// true</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Missing entries are created as ordinary objects. The function does not infer that a missing segment should be an array.</p>
-<h3 id="mutation-safety" class="tsd-anchor-link">Mutation safety<a href="#mutation-safety" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><p><code>safeSet</code> rejects the following string path segments:</p>
-<ul>
-<li><code>__proto__</code></li>
-<li><code>prototype</code></li>
-<li><code>constructor</code></li>
-</ul>
-<p>It also rejects ECMAScript well-known symbols, including protocol hooks such as:</p>
-<ul>
-<li><code>Symbol.iterator</code></li>
-<li><code>Symbol.toPrimitive</code></li>
-<li><code>Symbol.toStringTag</code></li>
-</ul>
-<p>This prevents prototype-pollution paths and modification of built-in language protocols through the generic mutation API. User-created symbols and symbols produced by <code>Symbol.for</code> remain valid.</p>
-<p>Validation occurs during traversal. When <code>createMissing</code> is enabled, earlier missing segments may already have been created before a later blocked or invalid segment causes the operation to return <code>false</code>.</p>
-<h2 id="property-path-iteration" class="tsd-anchor-link">Property-path iteration<a href="#property-path-iteration" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>safeKeyIterator</code> performs an iterative depth-first traversal and yields readonly arrays suitable for <code>safeAccess</code>, <code>hasProperty</code>, and <code>safeSet</code>:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">marker</span><span class="hl-1"> = </span><span class="hl-7">Symbol</span><span class="hl-1">(</span><span class="hl-3">'marker'</span><span class="hl-1">);</span><br><br><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">data</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">user:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">name:</span><span class="hl-1"> </span><span class="hl-3">'Ada'</span><br><span class="hl-1">   },</span><br><span class="hl-1">   </span><span class="hl-2">entries:</span><span class="hl-1"> [</span><span class="hl-3">'a'</span><span class="hl-1">, </span><span class="hl-3">'b'</span><span class="hl-1">],</span><br><span class="hl-1">   </span><span class="hl-2">[marker]:</span><span class="hl-1"> </span><span class="hl-4">true</span><br><span class="hl-1">};</span><br><br><span class="hl-1">[...</span><span class="hl-7">safeKeyIterator</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">)];</span><br><span class="hl-8">// Example:</span><br><span class="hl-8">// [</span><br><span class="hl-8">//    [marker],</span><br><span class="hl-8">//    ['entries', 0],</span><br><span class="hl-8">//    ['entries', 1],</span><br><span class="hl-8">//    ['user', 'name']</span><br><span class="hl-8">// ]</span>
-</code><button type="button">Copy</button></pre>
-
-<p>The exact order follows the iterator's depth-first traversal rules. Array indexes are emitted immediately when an array property is encountered, preserving the established array ordering.</p>
-<p>Behavioral details:</p>
-<ul>
-<li>Enumerable own string and symbol properties are included by default.</li>
-<li>Set <code>hasOwnOnly: false</code> to include enumerable inherited properties.</li>
-<li>Set <code>arrayIndex: false</code> to omit numeric array indexes.</li>
-<li>Enumerable symbol properties attached to arrays remain included when <code>arrayIndex</code> is false.</li>
-<li>Functions are excluded as leaf values.</li>
-<li>Objects are traversed recursively.</li>
-<li>Array elements are yielded as indexed leaf paths rather than recursively traversed.</li>
-<li><code>Map</code> and <code>Set</code> entries are not traversed.</li>
-<li>Literal string keys containing periods remain unambiguous because paths are arrays.</li>
-</ul>
-<h2 id="source-driven-equality" class="tsd-anchor-link">Source-driven equality<a href="#source-driven-equality" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>safeEqual</code> is a source-driven structural comparison rather than a symmetric general-purpose deep-equality function:</p>
-<pre><code class="ts"><span class="hl-7">safeEqual</span><span class="hl-1">(</span><br><span class="hl-1">   { </span><span class="hl-2">settings:</span><span class="hl-1"> { </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">true</span><span class="hl-1"> } },</span><br><span class="hl-1">   { </span><span class="hl-2">settings:</span><span class="hl-1"> { </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">true</span><span class="hl-1"> }, </span><span class="hl-2">extra:</span><span class="hl-1"> </span><span class="hl-9">42</span><span class="hl-1"> }</span><br><span class="hl-1">);</span><br><span class="hl-8">// true</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Every leaf path produced from <code>source</code> must exist in <code>target</code> and resolve to the same value. Extra target properties are ignored.</p>
-<p>Values are compared with strict equality:</p>
-<ul>
-<li>Primitive leaves compare by value and type.</li>
-<li>Object and function leaves compare by reference.</li>
-<li><code>NaN</code> does not equal <code>NaN</code>.</li>
-<li><code>0</code> and <code>-0</code> compare as equal.</li>
-<li>Present <code>undefined</code> and <code>null</code> properties remain distinct from missing properties.</li>
-</ul>
-<p>Arrays are compared by their numeric element paths. Object values stored in arrays are therefore compared by reference rather than recursively by their internal properties.</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">shared</span><span class="hl-1"> = { </span><span class="hl-2">id:</span><span class="hl-1"> </span><span class="hl-9">1</span><span class="hl-1"> };</span><br><br><span class="hl-7">safeEqual</span><span class="hl-1">({ </span><span class="hl-2">entries:</span><span class="hl-1"> [</span><span class="hl-2">shared</span><span class="hl-1">] }, { </span><span class="hl-2">entries:</span><span class="hl-1"> [</span><span class="hl-2">shared</span><span class="hl-1">] });</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">safeEqual</span><span class="hl-1">({ </span><span class="hl-2">entries:</span><span class="hl-1"> [{ </span><span class="hl-2">id:</span><span class="hl-1"> </span><span class="hl-9">1</span><span class="hl-1"> }] }, { </span><span class="hl-2">entries:</span><span class="hl-1"> [{ </span><span class="hl-2">id:</span><span class="hl-1"> </span><span class="hl-9">1</span><span class="hl-1"> }] });</span><br><span class="hl-8">// false</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Options:</p>
-<pre><code class="ts"><span class="hl-7">safeEqual</span><span class="hl-1">(</span><span class="hl-2">source</span><span class="hl-1">, </span><span class="hl-2">target</span><span class="hl-1">, {</span><br><span class="hl-1">   </span><span class="hl-2">arrayIndex:</span><span class="hl-1"> </span><span class="hl-4">false</span><span class="hl-1">,</span><br><span class="hl-1">   </span><span class="hl-2">hasOwnOnly:</span><span class="hl-1"> </span><span class="hl-4">false</span><br><span class="hl-1">});</span>
-</code><button type="button">Copy</button></pre>
-
-<ul>
-<li><code>arrayIndex: false</code> ignores numeric array elements.</li>
-<li><code>hasOwnOnly: false</code> includes enumerable inherited properties.</li>
-</ul>
-<h2 id="deep-merge" class="tsd-anchor-link">Deep merge<a href="#deep-merge" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>deepMerge</code> mutates and returns the target:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">target</span><span class="hl-1"> = {</span><br><span class="hl-1">   </span><span class="hl-2">settings:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">false</span><span class="hl-1">,</span><br><span class="hl-1">      </span><span class="hl-2">mode:</span><span class="hl-1"> </span><span class="hl-3">'basic'</span><br><span class="hl-1">   }</span><br><span class="hl-1">};</span><br><br><span class="hl-7">deepMerge</span><span class="hl-1">(</span><span class="hl-2">target</span><span class="hl-1">, {</span><br><span class="hl-1">   </span><span class="hl-2">settings:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">true</span><br><span class="hl-1">   }</span><br><span class="hl-1">});</span><br><br><span class="hl-8">// {</span><br><span class="hl-8">//    settings: {</span><br><span class="hl-8">//       enabled: true,</span><br><span class="hl-8">//       mode: 'basic'</span><br><span class="hl-8">//    }</span><br><span class="hl-8">// }</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Only plain object inputs are accepted. Nested values are recursively merged when both the source and target values are object literals. Other values, including arrays, replace the target value.</p>
-<p>Later source objects take precedence over earlier sources:</p>
-<pre><code class="ts"><span class="hl-7">deepMerge</span><span class="hl-1">({}, </span><span class="hl-2">defaults</span><span class="hl-1">, </span><span class="hl-2">userOptions</span><span class="hl-1">, </span><span class="hl-2">runtimeOverrides</span><span class="hl-1">);</span>
-</code><button type="button">Copy</button></pre>
-
-<h2 id="deep-freeze-and-seal" class="tsd-anchor-link">Deep freeze and seal<a href="#deep-freeze-and-seal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>deepFreeze</code> and <code>deepSeal</code> use iterative traversal, avoiding recursive call-stack growth for deeply nested object graphs.</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">frozen</span><span class="hl-1"> = </span><span class="hl-7">deepFreeze</span><span class="hl-1">({</span><br><span class="hl-1">   </span><span class="hl-2">settings:</span><span class="hl-1"> {</span><br><span class="hl-1">      </span><span class="hl-2">enabled:</span><span class="hl-1"> </span><span class="hl-4">true</span><br><span class="hl-1">   }</span><br><span class="hl-1">});</span><br><br><span class="hl-2">Object</span><span class="hl-1">.</span><span class="hl-7">isFrozen</span><span class="hl-1">(</span><span class="hl-2">frozen</span><span class="hl-1">);</span><br><span class="hl-2">Object</span><span class="hl-1">.</span><span class="hl-7">isFrozen</span><span class="hl-1">(</span><span class="hl-2">frozen</span><span class="hl-1">.</span><span class="hl-2">settings</span><span class="hl-1">);</span><br><span class="hl-8">// true</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Both functions accept an optional <code>skipKeys</code> set:</p>
-<pre><code class="ts"><span class="hl-7">deepFreeze</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, {</span><br><span class="hl-1">   </span><span class="hl-2">skipKeys:</span><span class="hl-1"> </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-7">Set</span><span class="hl-1">([</span><span class="hl-3">'cache'</span><span class="hl-1">])</span><br><span class="hl-1">});</span>
-</code><button type="button">Copy</button></pre>
-
-<p><code>skipKeys</code> applies to traversed object string keys. The containing object is still frozen or sealed; the referenced child is simply omitted from further traversal through that key.</p>
-<h2 id="non-empty-iterables" class="tsd-anchor-link">Non-empty iterables<a href="#non-empty-iterables" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p><code>ensureNonEmptyIterable</code> safely peeks at an iterable:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">values</span><span class="hl-1"> = </span><span class="hl-7">ensureNonEmptyIterable</span><span class="hl-1">([</span><span class="hl-9">1</span><span class="hl-1">, </span><span class="hl-9">2</span><span class="hl-1">, </span><span class="hl-9">3</span><span class="hl-1">]);</span><br><br><span class="hl-0">if</span><span class="hl-1"> (</span><span class="hl-2">values</span><span class="hl-1">)</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-0">for</span><span class="hl-1"> (</span><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">value</span><span class="hl-1"> </span><span class="hl-4">of</span><span class="hl-1"> </span><span class="hl-2">values</span><span class="hl-1">)</span><br><span class="hl-1">   {</span><br><span class="hl-1">      </span><span class="hl-8">// 1, 2, 3</span><br><span class="hl-1">   }</span><br><span class="hl-1">}</span>
-</code><button type="button">Copy</button></pre>
-
-<p>It returns <code>undefined</code> when the input is missing, non-iterable, or empty. For one-shot iterators, the returned iterable preserves the already-consumed first item before continuing with the original iterator.</p>
-<p><code>ensureNonEmptyAsyncIterable</code> provides the same behavior for async iteration:</p>
-<pre><code class="ts"><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">values</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-7">ensureNonEmptyAsyncIterable</span><span class="hl-1">(</span><span class="hl-2">source</span><span class="hl-1">);</span><br><br><span class="hl-0">if</span><span class="hl-1"> (</span><span class="hl-2">values</span><span class="hl-1">)</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-0">for</span><span class="hl-1"> </span><span class="hl-0">await</span><span class="hl-1"> (</span><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">value</span><span class="hl-1"> </span><span class="hl-4">of</span><span class="hl-1"> </span><span class="hl-2">values</span><span class="hl-1">)</span><br><span class="hl-1">   {</span><br><span class="hl-1">      </span><span class="hl-8">// ...</span><br><span class="hl-1">   }</span><br><span class="hl-1">}</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Synchronous iterables may also be lifted into an async iterable.</p>
-<h2 id="object-checks" class="tsd-anchor-link">Object checks<a href="#object-checks" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>The object predicates intentionally provide different narrowing behavior:</p>
-<pre><code class="ts"><span class="hl-4">interface</span><span class="hl-1"> </span><span class="hl-5">Options</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-2">enabled</span><span class="hl-1">?: </span><span class="hl-5">boolean</span><span class="hl-1">;</span><br><span class="hl-1">}</span><br><br><span class="hl-4">declare</span><span class="hl-1"> </span><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">input</span><span class="hl-1">: </span><span class="hl-5">Options</span><span class="hl-1"> | </span><span class="hl-5">undefined</span><span class="hl-1">;</span><br><br><span class="hl-0">if</span><span class="hl-1"> (</span><span class="hl-2">input</span><span class="hl-1"> &amp;&amp; </span><span class="hl-7">isObject</span><span class="hl-1">(</span><span class="hl-2">input</span><span class="hl-1">))</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-2">input</span><span class="hl-1">.</span><span class="hl-2">enabled</span><span class="hl-1">;</span><br><span class="hl-1">   </span><span class="hl-8">// Existing Options shape is retained.</span><br><span class="hl-1">}</span>
-</code><button type="button">Copy</button></pre>
-
-<p>Use:</p>
-<ul>
-<li><code>isObject</code> when a known object type should be preserved.</li>
-<li><code>isRecord</code> when generic string-keyed access is required.</li>
-<li><code>isPlainObject</code> when class instances, arrays, and custom prototypes must be excluded.</li>
-<li>The corresponding assertion functions when invalid input should throw instead of returning <code>false</code>.</li>
-</ul>
-<h2 id="getter-setter-and-prototype-checks" class="tsd-anchor-link">Getter, setter, and prototype checks<a href="#getter-setter-and-prototype-checks" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>Descriptor utilities inspect both the instance and its prototype chain:</p>
-<pre><code class="ts"><span class="hl-4">class</span><span class="hl-1"> </span><span class="hl-5">Example</span><br><span class="hl-1">{</span><br><span class="hl-1">   </span><span class="hl-2">#value</span><span class="hl-1"> = </span><span class="hl-9">0</span><span class="hl-1">;</span><br><br><span class="hl-1">   </span><span class="hl-4">get</span><span class="hl-1"> </span><span class="hl-7">value</span><span class="hl-1">(): </span><span class="hl-5">number</span><br><span class="hl-1">   {</span><br><span class="hl-1">      </span><span class="hl-0">return</span><span class="hl-1"> </span><span class="hl-4">this</span><span class="hl-1">.</span><span class="hl-2">#value</span><span class="hl-1">;</span><br><span class="hl-1">   }</span><br><br><span class="hl-1">   </span><span class="hl-4">set</span><span class="hl-1"> </span><span class="hl-7">value</span><span class="hl-1">(</span><span class="hl-2">value</span><span class="hl-1">: </span><span class="hl-5">number</span><span class="hl-1">)</span><br><span class="hl-1">   {</span><br><span class="hl-1">      </span><span class="hl-4">this</span><span class="hl-1">.</span><span class="hl-2">#value</span><span class="hl-1"> = </span><span class="hl-2">value</span><span class="hl-1">;</span><br><span class="hl-1">   }</span><br><span class="hl-1">}</span><br><br><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-6">example</span><span class="hl-1"> = </span><span class="hl-4">new</span><span class="hl-1"> </span><span class="hl-7">Example</span><span class="hl-1">();</span><br><br><span class="hl-7">hasAccessor</span><span class="hl-1">(</span><span class="hl-2">example</span><span class="hl-1">, </span><span class="hl-3">'value'</span><span class="hl-1">);</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">hasGetter</span><span class="hl-1">(</span><span class="hl-2">example</span><span class="hl-1">, </span><span class="hl-3">'value'</span><span class="hl-1">);</span><br><span class="hl-8">// true</span><br><br><span class="hl-7">hasSetter</span><span class="hl-1">(</span><span class="hl-2">example</span><span class="hl-1">, </span><span class="hl-3">'value'</span><span class="hl-1">);</span><br><span class="hl-8">// true</span>
-</code><button type="button">Copy</button></pre>
-
-<p><code>hasPrototype</code> operates on constructors:</p>
-<pre><code class="ts"><span class="hl-4">class</span><span class="hl-1"> </span><span class="hl-5">Base</span><span class="hl-1"> {}</span><br><span class="hl-4">class</span><span class="hl-1"> </span><span class="hl-5">Derived</span><span class="hl-1"> </span><span class="hl-4">extends</span><span class="hl-1"> </span><span class="hl-5">Base</span><span class="hl-1"> {}</span><br><br><span class="hl-7">hasPrototype</span><span class="hl-1">(</span><span class="hl-2">Derived</span><span class="hl-1">, </span><span class="hl-2">Base</span><span class="hl-1">);</span><br><span class="hl-8">// true</span>
-</code><button type="button">Copy</button></pre>
-
-<h2 id="typescript-notes" class="tsd-anchor-link">TypeScript notes<a href="#typescript-notes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><ul>
-<li>Exact tuple accessors provide the strongest <code>safeAccess</code> inference.</li>
-<li>Runtime-sized <code>PropertyKey[]</code> accessors resolve to <code>unknown</code> at the type level because their path cannot be determined statically.</li>
-<li>Dotted string inference is supported for object properties but intentionally rejects traversal into arrays.</li>
-</ul>
-<h2 id="scope-and-limitations" class="tsd-anchor-link">Scope and limitations<a href="#scope-and-limitations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>These utilities focus on ordinary JavaScript objects and arrays:</p>
-<ul>
-<li><code>Map</code> and <code>Set</code> entries are not traversed by <code>safeKeyIterator</code> or compared by <code>safeEqual</code>.</li>
-<li>Property access may invoke getters and proxy traps.</li>
+<li>Dotted strings cannot represent literal periods, symbols, numeric array indexes, or a single empty-string key; use exact arrays for those cases.</li>
+<li><code>Map</code> and <code>Set</code> entries are not traversed by <code>pathKeyIterator</code> or compared structurally by <code>safeEqual</code>.</li>
+<li>Array elements are terminal traversal paths even when they contain objects.</li>
 <li><code>safeEqual</code> is asymmetric and source-driven.</li>
-<li>Array element objects are compared by reference.</li>
 <li><code>safeSet</code> creates missing intermediate segments as objects, not arrays.</li>
-<li>Dotted string paths cannot represent literal periods, symbols, or array indexes.</li>
-<li>The package does not attempt to serialize symbols into string paths.</li>
+<li>Property access and matching may invoke getters and proxy traps when intermediate or requested terminal values must be read.</li>
+<li>Traversal and collection limits are configurable so trusted workloads can raise them explicitly.</li>
 </ul>
-<p>Use exact property-key arrays whenever correctness across the complete JavaScript property-key space is required.</p>
-</div></div><div class="col-sidebar" tabindex="-1"><div class="page-menu"><div class="tsd-navigation settings"><details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg><h3>Settings</h3></summary><div class="tsd-accordion-details"><div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span><ul id="tsd-filter-options"><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li></ul></div><div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div><details open="" class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg><h3>On This Page</h3></summary><div class="tsd-accordion-details" tabindex="-1"><a href="#highlights"><span>Highlights</span></a><a href="#importing"><span>Importing</span></a><a href="#property-paths"><span>Property paths</span></a><ul><li><a href="#dotted-string-accessors"><span>Dotted string accessors</span></a></li><li><a href="#exact-property-key-accessors"><span>Exact property-<wbr>key accessors</span></a></li></ul><a href="#property-path-behavior"><span>Property-<wbr>path behavior</span></a><a href="#api-overview"><span>API overview</span></a><ul><li><a href="#assertions"><span>Assertions</span></a></li><li><a href="#type-guards"><span>Type guards</span></a></li><li><a href="#property-descriptors-and-prototypes"><span>Property descriptors and prototypes</span></a></li><li><a href="#property-path-utilities"><span>Property-<wbr>path utilities</span></a></li><li><a href="#object-graph-utilities"><span>Object graph utilities</span></a></li><li><a href="#iterable-utilities"><span>Iterable utilities</span></a></li><li><a href="#general-helpers"><span>General helpers</span></a></li></ul><a href="#safe-access"><span>Safe access</span></a><a href="#property-existence"><span>Property existence</span></a><a href="#safe-mutation"><span>Safe mutation</span></a><ul><li><a href="#operations"><span>Operations</span></a></li><li><a href="#creating-missing-objects"><span>Creating missing objects</span></a></li><li><a href="#mutation-safety"><span>Mutation safety</span></a></li></ul><a href="#property-path-iteration"><span>Property-<wbr>path iteration</span></a><a href="#source-driven-equality"><span>Source-<wbr>driven equality</span></a><a href="#deep-merge"><span>Deep merge</span></a><a href="#deep-freeze-and-seal"><span>Deep freeze and seal</span></a><a href="#non-empty-iterables"><span>Non-<wbr>empty iterables</span></a><a href="#object-checks"><span>Object checks</span></a><a href="#getter-setter-and-prototype-checks"><span>Getter, setter, and prototype checks</span></a><a href="#typescript-notes"><span>Type<wbr>Script notes</span></a><a href="#scope-and-limitations"><span>Scope and limitations</span></a></div></details></div><div class="site-menu" tabindex="-1"><nav class="tsd-navigation"><a href="modules.html">@typhonjs-utils/object</a><ul class="tsd-small-nested-navigation" id="tsd-nav-container"></ul></nav></div></div></div></main></body></html>
+<p>For exhaustive signatures, option semantics, complexity notes, and edge cases, please see the <a href="https://typhonjs-node-utils.github.io/object/">API documentation</a>.</p>
+</div></div>
+<div class="col-sidebar" tabindex="-1">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected" checked=""><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open="" class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details" tabindex="-1"><a href="#highlights"><span>Highlights</span></a><a href="#installation-and-importing"><span>Installation and importing</span></a><a href="#typescript-inference"><span>Type<wbr>Script inference</span></a>
+<ul>
+<li><a href="#exact-property-path-results"><span>Exact property-<wbr>path results</span></a></li>
+<li><a href="#shape-preserving-guards-and-assertions"><span>Shape-<wbr>preserving guards and assertions</span></a></li>
+<li><a href="#inferred-deep-merge-results"><span>Inferred deep merge results</span></a></li></ul><a href="#structural-property-paths"><span>Structural property paths</span></a><a href="#property-access-inspection-and-mutation"><span>Property access, inspection, and mutation</span></a><a href="#traversal-and-comparison"><span>Traversal and comparison</span></a><a href="#property-path-collections"><span>Property-<wbr>path collections</span></a>
+<ul>
+<li><a href="#_"><span></span></a></li>
+<li><a href="#_-1"><span></span></a></li></ul><a href="#api-by-functional-group"><span>API by functional group</span></a>
+<ul>
+<li><a href="#object-validation"><span>Object <wbr>Validation</span></a></li>
+<li><a href="#property-path-collections-1"><span>Property <wbr>Path <wbr>Collections</span></a></li>
+<li><a href="#property-keys-and-paths"><span>Property <wbr>Keys and <wbr>Paths</span></a></li>
+<li><a href="#property-access-and-inspection"><span>Property <wbr>Access and <wbr>Inspection</span></a></li>
+<li><a href="#property-mutation"><span>Property <wbr>Mutation</span></a></li>
+<li><a href="#object-traversal-and-comparison"><span>Object <wbr>Traversal and <wbr>Comparison</span></a></li>
+<li><a href="#deep-object-operations"><span>Deep object operations</span></a></li>
+<li><a href="#accessors-and-prototypes"><span>Accessors and prototypes</span></a></li>
+<li><a href="#iterable-utilities"><span>Iterable utilities</span></a></li>
+<li><a href="#general-object-utilities"><span>General object utilities</span></a></li></ul><a href="#scope-and-semantics"><span>Scope and semantics</span></a></div></details></div>
+<div class="site-menu" tabindex="-1">
+<nav class="tsd-navigation"><a href="modules.html">@typhonjs-utils/object</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+</ul></nav></div></div></div></main></body></html>
